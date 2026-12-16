@@ -7,3 +7,6 @@ test
 .claude
 fly.toml
 README.md
+roster.json
+reference-data/game-reports
+game-reports

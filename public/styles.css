@@ -187,6 +187,36 @@ h1, h2, h3 { font-family: var(--display); font-weight: 700; margin: 0; letter-sp
 .sb-btn.plus { background: var(--red); border-color: var(--red); min-width: 72px; }
 .sb-btn:disabled { opacity: .35; }
 
+/* The report links directly to the PDF. Only the small shot map loads on the board. */
+.game-report {
+  display: flex; align-items: center; gap: 16px; margin-top: 12px; padding: 14px 16px;
+  color: var(--ink); text-decoration: none; border: 1px solid var(--line);
+}
+.game-report-rink { display: block; width: 26%; max-width: 156px; height: auto; flex: none; }
+.game-report-info { display: grid; gap: 4px; flex: 1; color: var(--muted); font-size: 13px; font-weight: 500; }
+.game-report-info strong {
+  font: 700 21px/1.15 var(--display); text-transform: uppercase; letter-spacing: .01em; color: var(--ink);
+}
+.game-report-open {
+  display: inline-flex; gap: 5px; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 14px; border-radius: 12px; background: var(--blue); color: #fff;
+  font-size: 14px; font-weight: 700; white-space: nowrap;
+}
+.game-report:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.game-report:is(:hover, :focus-visible) .game-report-open { background: var(--blue-dark); }
+@media (max-width: 559px) {
+  .game-report { gap: 11px; padding: 13px 12px; }
+  .game-report-rink { width: 30%; }
+  .game-report-info strong { font-size: 18px; }
+  .game-report-contents { display: none; }
+  .game-report-open { padding: 0 10px; font-size: 13px; gap: 3px; }
+}
+@media (max-width: 359px) {
+  .game-report { gap: 8px; padding: 12px 9px; }
+  .game-report-info strong { font-size: 16px; }
+  .game-report-open svg { display: none; }
+}
+
 /* ---------- live tap board ---------- */
 .board-hint {
   margin: 12px 0 0; padding: 10px 12px; border-radius: 12px; background: #fff;

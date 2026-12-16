@@ -6,6 +6,8 @@ const crypto = require('node:crypto');
 const express = require('express');
 const { openDb, loadRoster, HttpError, POSITIONS } = require('./db');
 
+const { registerReports } = require('./game-reports');
+
 const COOKIE = 'team_auth';
 const ONE_YEAR_MS = 365 * 24 * 60 * 60 * 1000;
 
@@ -132,16 +134,18 @@ function createApp({ dbPath, teamCode = '', teamName = 'Our Team', secure = fals
   // Each phone sends a random id so the game screen can warn when two phones tap the same game.
   const device = (req) => req.get('x-device-id') || null;
 
+  // Keep report access behind the same team login as the scorebook.
+  const gameResponse = registerReports(api, store, id, code ? dbPath : null, teamName);
   api.get('/games', (req, res) => res.json(store.listGames()));
-  api.post('/games', (req, res) => res.status(201).json(store.getGame(store.createGame(body(req)), device(req))));
-  api.get('/games/:id', (req, res) => res.json(store.getGame(id(req), device(req))));
-  api.put('/games/:id', (req, res) => res.json(store.updateGame(id(req), body(req), device(req))));
+  api.post('/games', (req, res) => res.status(201).json(gameResponse(store.getGame(store.createGame(body(req)), device(req)))));
+  api.get('/games/:id', (req, res) => res.json(gameResponse(store.getGame(id(req), device(req)))));
+  api.put('/games/:id', (req, res) => res.json(gameResponse(store.updateGame(id(req), body(req), device(req)))));
   api.delete('/games/:id', (req, res) => res.json(store.deleteGame(id(req))));
   // Change one player's position for one game (C, W or D).
-  api.put('/games/:id/players/:pid', (req, res) => res.json(store.setGamePosition(id(req), id(req, 'pid'), body(req), device(req))));
+  api.put('/games/:id/players/:pid', (req, res) => res.json(gameResponse(store.setGamePosition(id(req), id(req, 'pid'), body(req), device(req)))));
 
   // Live entry: a batch of + / − taps, in order. Safe to resend (each tap has a unique client_id).
-  api.post('/games/:id/taps', (req, res) => res.json(store.addTaps(id(req), body(req).taps, device(req))));
+  api.post('/games/:id/taps', (req, res) => res.json(gameResponse(store.addTaps(id(req), body(req).taps, device(req)))));
 
   api.get('/stats', (req, res) => res.json(store.seasonStats()));
 

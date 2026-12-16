@@ -2,7 +2,7 @@
 // Keeps the app itself available with bad or no signal at the rink: try the network first (so updates
 // show up right away), fall back to the saved copy. Stats (/api) are never cached here — the page
 // keeps its own copy and queues taps.
-const CACHE = 'team-stats-shell-v1';
+const CACHE = 'team-stats-shell-v25';
 const SHELL = ['/', '/app.js', '/styles.css', '/icon.svg'];
 
 self.addEventListener('install', (e) => {

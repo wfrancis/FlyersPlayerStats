@@ -645,6 +645,24 @@
     return JSON.stringify([S.game.game, main.map((p) => p.id), extra.map((p) => p.id)]);
   }
 
+  function gameReport(game) {
+    if (!game.reportPages) return '';
+    const url = `/api/games/${game.id}/report`;
+    return `<a class="game-report card" href="${url}.pdf" target="_blank" rel="noopener"
+        aria-label="View game report vs ${esc(game.opponent)}, ${game.reportPages} pages, PDF, opens in a new tab">
+      <img class="game-report-rink" src="${url}.png?v=${encodeURIComponent(game.reportVersion)}" width="602" height="257" alt="">
+      <span class="game-report-info">
+        <strong>Game report</strong>
+        <span>${game.reportPages} pages<span class="game-report-contents"> · Player stats &amp; shot map</span></span>
+      </span>
+      <span class="game-report-open">View PDF
+        <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M5 15 15 5M5 5h10v10"/>
+        </svg>
+      </span>
+    </a>`;
+  }
+
   function renderBoard(toTop) {
     const { game } = S.game;
     const { main, extra } = boardPlayers();
@@ -670,6 +688,7 @@
           <button type="button" class="sb-btn plus" data-action="tap" data-stat="opp" data-d="1" aria-label="They scored">+1</button>
         </div>
       </div>
+      ${gameReport(game)}
       <p class="board-hint"><b>We score:</b> + Goal and + Assist for who did it, and <b>+</b> on +/− for each of our skaters on the ice.
         <b>They score:</b> <b>−</b> on +/− for each of our skaters on the ice.</p>
       <div class="board-bar">

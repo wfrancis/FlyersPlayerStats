@@ -39,6 +39,14 @@ Players' names are **not** in this repo. A brand-new database is seeded from `ro
 
 Without it the app starts with an empty roster; add players on the **Roster** tab.
 
+## Game reports
+
+When a report is available, open the game and tap **View PDF** under the score. The preview shows the shot map from the last page. Both viewers and admins can open the report in a new tab and save it from the PDF viewer. Opening a report requires a connection.
+
+The final report workflow generates the shot-map preview from the last page and sends both files over the authenticated deployment connection. The host runs `node /app/game-reports.js` with the report package on standard input. It checks the team, game ID, date, opponent, final score and each skater's goals, assists and plus/minus against a read-only view of the scorebook. A mismatch leaves the current report untouched.
+
+The files live under `game-reports/` beside the SQLite database on the persistent volume. Back up that directory alongside the database. Report files are excluded from Git, public assets and the offline shell cache. The two authenticated routes are `/api/games/:id/report.pdf` and `/api/games/:id/report.png`. A new or corrected report requires no code change or redeployment.
+
 ## Deploy (Fly.io)
 
 One machine + one volume. SQLite can't be shared across machines, so never scale past 1.

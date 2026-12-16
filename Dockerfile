@@ -9,6 +9,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 
 COPY server.js db.js ./
+COPY game-reports.js ./
 COPY public ./public
 
 EXPOSE 8080

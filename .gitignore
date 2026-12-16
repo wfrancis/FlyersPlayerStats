@@ -6,3 +6,5 @@ data
 # the real roster (kids' names) stays off GitHub; see README
 /roster.json
 .claude/
+/reference-data/game-reports/
+/game-reports/
